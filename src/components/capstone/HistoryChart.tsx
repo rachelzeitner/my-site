@@ -29,8 +29,8 @@ export function HistoryChart({ history }: { history: Row[] }) {
         })}
       </div>
       <figcaption className="mt-3 text-sm text-muted">
-        Loaves customers wanted on each past day. Four days is a short record: the next week
-        can still swing around these.
+        One bar per past day, labeled with how many loaves people wanted. This is the whole
+        record: {demands.join(", ")}.
       </figcaption>
     </figure>
   );
