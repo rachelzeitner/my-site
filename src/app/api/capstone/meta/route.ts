@@ -8,7 +8,7 @@ export async function GET() {
       service: "capstone",
       specVersion: "2",
       studentToken: process.env.SITE_TOKEN,
-      domain: "channels",
+      domain: "inventory",
     },
     {
       headers: {

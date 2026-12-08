@@ -31,7 +31,7 @@ const SERVICES = [
     lane: 5,
     title: "Capstone: Live Decision Service",
     href: "/capstone",
-    blurb: "A full advocacy report on a real decision domain, backed by data.",
+    blurb: "How many artisan loaves a day to bake, with leftover-bread risk in plain words.",
   },
 ];
 
