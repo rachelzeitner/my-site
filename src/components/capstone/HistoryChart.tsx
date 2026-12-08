@@ -29,8 +29,7 @@ export function HistoryChart({ history }: { history: Row[] }) {
         })}
       </div>
       <figcaption className="mt-3 text-sm text-muted">
-        One bar per past day, labeled with how many loaves people wanted. This is the whole
-        record: {demands.join(", ")}.
+        One bar per day you have, labeled with how many loaves people wanted: {demands.join(", ")}.
       </figcaption>
     </figure>
   );

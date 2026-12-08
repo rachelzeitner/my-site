@@ -75,8 +75,8 @@ export function OutcomeChart({
         </text>
       </svg>
       <figcaption className="mt-3 text-sm text-muted">
-        Each bar covers 90 of 100 simulated weeks. The dark tick is the middle week. The dashed
-        line is the ${Math.round(atLeast).toLocaleString("en-US")} she needs to clear.
+        Each bar is 90 of 100 weeks. The dark tick is a typical week. The dashed line is the $
+        {Math.round(atLeast).toLocaleString("en-US")} you need to clear.
       </figcaption>
     </figure>
   );

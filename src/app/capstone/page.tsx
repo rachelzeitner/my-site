@@ -45,63 +45,61 @@ export default async function CapstonePage() {
   const pastDemand = probe.history.map((row) => Number(row.demand)).join(", ");
 
   return (
-    <main className="mx-auto max-w-3xl px-6 py-14">
+    <main className="mx-auto max-w-3xl px-6 py-10">
       <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
-        Lane 5 · live decision service
+        A note for the bakery owner
       </p>
       <h1 className="mt-3 text-4xl font-bold">
         Bake {choice.label} next {periodName}
       </h1>
-      <p data-capstone="recommendation" className="mt-4 max-w-prose text-muted">
-        Bake {choice.label} next {periodName}. That is the count I would send to the ovens
-        today. {other.label} makes more in a typical week, but leftover {item} are worth{" "}
-        {dollars(salvage)} at close, and that plan misses {dollars(atLeast)} more often than
-        she will accept.
+      <p data-capstone="recommendation" className="mt-4 max-w-prose text-lg text-muted">
+        Bake {choice.label} next {periodName}. That is the count to send to the ovens tomorrow.
+        You need {dollars(atLeast)} profit, and you can miss that 1 {periodName} in 10 — not
+        more. {other.label} usually makes more money, but leftover {item} are worth{" "}
+        {dollars(salvage)} at close, so that count misses your {dollars(atLeast)} too often.
       </p>
 
-      <section className="mt-10">
-        <h2 className="text-2xl font-bold">The decision</h2>
-        <p className="mt-2 max-w-prose text-muted">{probe.scenario.narrative}</p>
-        <p className="mt-3 max-w-prose text-muted">{probe.limit.plain}</p>
-        <ul className="mt-4 space-y-1 text-lg">
-          <li>
-            Plan I pick:{" "}
-            <strong data-capstone="action" className="text-accent">
-              {answer.action}
-            </strong>
-            <span className="text-base text-muted"> — {choice.label}</span>
-          </li>
-          <li>
-            Typical {periodName}&apos;s profit:{" "}
-            <strong data-capstone="typical-result" className="text-accent">
-              {dollars(chosen.typical)}
-            </strong>
-          </li>
-          <li>
-            Weeks that miss {dollars(atLeast)}:{" "}
-            <strong data-capstone="chance-short" className="text-accent">
-              {in100(chosen.chanceShort)} in 100
-            </strong>
-          </li>
-        </ul>
-      </section>
+      <ul className="mt-6 space-y-1 text-lg">
+        <li>
+          Bake plan:{" "}
+          <strong data-capstone="action" className="text-accent">
+            {answer.action}
+          </strong>
+          <span className="text-base text-muted"> — {choice.label}</span>
+        </li>
+        <li>
+          A typical {periodName}&apos;s profit:{" "}
+          <strong data-capstone="typical-result" className="text-accent">
+            {dollars(chosen.typical)}
+          </strong>
+        </li>
+        <li>
+          Weeks that miss {dollars(atLeast)}:{" "}
+          <strong data-capstone="chance-short" className="text-accent">
+            {in100(chosen.chanceShort)} in 100
+          </strong>
+        </li>
+      </ul>
 
-      <section className="mt-10">
-        <h2 className="text-2xl font-bold">Every past day</h2>
+      <section className="mt-8">
+        <h2 className="text-2xl font-bold">Your last {probe.history.length} days</h2>
         <p className="mt-2 max-w-prose text-muted">
-          Customers wanted {pastDemand} {item} on the {probe.history.length} days she has.
-          One of those days is as high as 88. One is 61. The average she is guessing from
-          sits on those {basedOn} days only.
+          People wanted {pastDemand} {item}. That is every day you have. One day hit 88. One
+          day was 61. The &quot;usual day&quot; you are guessing from rests on these {basedOn}{" "}
+          days only.
         </p>
         <HistoryChart history={probe.history} />
       </section>
 
-      <section className="mt-10">
-        <h2 className="text-2xl font-bold">Both plans, with her floor marked</h2>
+      <section className="mt-8">
+        <h2 className="text-2xl font-bold">
+          {choice.label} vs {other.label}
+        </h2>
         <p className="mt-2 max-w-prose text-muted">
-          A loaf costs {dollars(unitCost)} to bake and sells for {dollars(salePrice)}. Unsold
-          loaves at close bring {dollars(salvage)}. I ran next {periodName} 10,000 times for
-          each bake count. The dashed line is {dollars(atLeast)}.
+          Each loaf costs {dollars(unitCost)} to bake and sells for {dollars(salePrice)}.
+          Anything left at close brings {dollars(salvage)}. I replayed next {periodName}{" "}
+          10,000 times for both counts. The dashed line is the {dollars(atLeast)} you said you
+          need.
         </p>
         <OutcomeChart
           candidates={probe.candidates}
@@ -111,28 +109,30 @@ export default async function CapstonePage() {
         />
         <ul className="mt-4 space-y-2 text-muted">
           <li>
-            <strong className="text-ink">{choice.label}</strong> (the one I pick): typical{" "}
-            {dollars(chosen.typical)}. In 9 weeks out of 10, between {dollars(chosen.low)} and{" "}
-            {dollars(chosen.high)}. Misses the floor {in100(chosen.chanceShort)} weeks in 100.
+            <strong className="text-ink">{choice.label}</strong> — bake this. Typical week{" "}
+            {dollars(chosen.typical)}. In 9 weeks out of 10 you land between{" "}
+            {dollars(chosen.low)} and {dollars(chosen.high)}. You miss {dollars(atLeast)} on{" "}
+            {in100(chosen.chanceShort)} weeks in 100.
           </li>
           <li>
-            <strong className="text-ink">{other.label}</strong>: typical {dollars(otherOut.typical)},
-            which is higher. In 9 weeks out of 10, between {dollars(otherOut.low)} and{" "}
-            {dollars(otherOut.high)}. Misses the floor {in100(otherOut.chanceShort)} weeks in
-            100 — above the 1 week in 10 she allows, so I drop it.
+            <strong className="text-ink">{other.label}</strong> — skip this. Typical week{" "}
+            {dollars(otherOut.typical)}, which is higher. In 9 weeks out of 10 you land between{" "}
+            {dollars(otherOut.low)} and {dollars(otherOut.high)}. You miss {dollars(atLeast)} on{" "}
+            {in100(otherOut.chanceShort)} weeks in 100, which is more than the 1 week in 10 you
+            said you can live with.
           </li>
         </ul>
       </section>
 
-      <section className="mt-10">
-        <h2 className="text-2xl font-bold">The recipe, in her words</h2>
+      <section className="mt-8">
+        <h2 className="text-2xl font-bold">How a week is worked out</h2>
         <p className="mt-2 max-w-prose text-muted">
-          First I pick how busy an average day is. Then each of the {periodLength} days
-          wanders around that average. Each day&apos;s profit is sold loaves minus bake cost;
-          extras at close add {dollars(salvage)}. Add the {periodLength} days and you have the{" "}
-          {periodName}. I keep a plan only if it misses {dollars(atLeast)} at most{" "}
-          {in100(probe.limit.maxChance)} weeks in 100. Among those, I take the higher typical
-          week. Only {choice.label} clears that bar.
+          Start with how busy a usual day is. Then each of the {periodLength} days wanders
+          around that. Sold loaves pay {dollars(salePrice)}; extras at close add{" "}
+          {dollars(salvage)}; you still paid {dollars(unitCost)} to bake each one. Add the{" "}
+          {periodLength} days and you have the {periodName}&apos;s profit. Keep a count only if
+          it misses {dollars(atLeast)} at most {in100(probe.limit.maxChance)} weeks in 100.
+          Then take the count with the better typical week. Only {choice.label} makes that cut.
         </p>
         <figure
           data-capstone="dag"
@@ -142,7 +142,7 @@ export default async function CapstonePage() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/capstone/inventory-dag.png"
-            alt="Average daily demand feeds each day's demand, which feeds weekly profit for 62 loaves a day and for 88 loaves a day."
+            alt="How busy a usual day is feeds each day's demand, which feeds the week's profit at 62 loaves a day and at 88 loaves a day."
             className="w-full max-w-xl rounded-lg border border-line bg-white p-3"
           />
           <figcaption className="mt-3 space-y-2 text-sm text-muted">
@@ -153,17 +153,16 @@ export default async function CapstonePage() {
         </figure>
       </section>
 
-      <section className="mt-10">
-        <h2 className="text-2xl font-bold">How sure can she be?</h2>
+      <section className="mt-8">
+        <h2 className="text-2xl font-bold">How sure can you be?</h2>
         <p data-capstone="uncertainty" className="mt-2 max-w-prose text-muted">
-          The average number of loaves people want rests on {basedOn} days ({pastDemand}).
-          That average itself could still move. More days would pin it down; these{" "}
-          {basedOn} cannot. I still pick {choice.label} because she said missing{" "}
-          {dollars(atLeast)} 1 {periodName} in 10 is acceptable, and this plan stays inside
-          that. Across the 10,000 weeks I ran, {choice.label} made more than {other.label} in{" "}
-          {in100(answer.chanceActionBeatsOther)} weeks out of 100 — so {other.label} still
-          wins a lot of single weeks. It just blows the floor too often to be the plan she
-          should bake tomorrow.
+          You only have {basedOn} days ({pastDemand}). The usual-day guess can still move; more
+          days at the counter would pin it down. I still say bake {choice.label} because you
+          set the rule: missing {dollars(atLeast)} 1 {periodName} in 10 is acceptable, and this
+          count stays inside that. Across 10,000 possible next weeks, {choice.label} made more
+          than {other.label} in {in100(answer.chanceActionBeatsOther)} weeks out of 100. So{" "}
+          {other.label} still wins a lot of single weeks. It just leaves you under{" "}
+          {dollars(atLeast)} too often to be tomorrow&apos;s bake.
         </p>
       </section>
     </main>
