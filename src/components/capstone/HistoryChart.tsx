@@ -29,7 +29,7 @@ export function HistoryChart({ history }: { history: Row[] }) {
         })}
       </div>
       <figcaption className="mt-3 text-sm text-muted">
-        One bar per day you have, labeled with how many loaves people wanted: {demands.join(", ")}.
+        Every day in the notebook, not a summary: {demands.join(", ")} loaves wanted.
       </figcaption>
     </figure>
   );

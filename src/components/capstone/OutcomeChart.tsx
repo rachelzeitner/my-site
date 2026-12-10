@@ -75,8 +75,8 @@ export function OutcomeChart({
         </text>
       </svg>
       <figcaption className="mt-3 text-sm text-muted">
-        Each bar is 90 of 100 weeks. The dark tick is a typical week. The dashed line is the $
-        {Math.round(atLeast).toLocaleString("en-US")} you need to clear.
+        Bar = 90 of 100 weeks. Tick = a boring typical week. Dashed line = the $
+        {Math.round(atLeast).toLocaleString("en-US")} you said you need.
       </figcaption>
     </figure>
   );
